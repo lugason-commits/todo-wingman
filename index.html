@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Afrivago | Discover Africa</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,sans-serif;color:#222;line-height:1.6}
+nav{display:flex;justify-content:space-between;align-items:center;padding:20px 8%;background:#fff;position:sticky;top:0;box-shadow:0 1px 6px rgba(0,0,0,.08)}
+nav .logo{font-weight:800;font-size:1.5rem;color:#d96c00}
+nav a{margin-left:24px;text-decoration:none;color:#222}
+.hero{background:linear-gradient(rgba(0,0,0,.5),rgba(0,0,0,.5)),url('https://images.unsplash.com/photo-1516426122078-c23e76319801?w=1600') center/cover;color:#fff;text-align:center;padding:140px 8%}
+.hero h1{font-size:3rem;margin-bottom:12px}
+.hero p{font-size:1.2rem;margin-bottom:28px}
+.search{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.search input{padding:14px;border:none;border-radius:8px;min-width:240px}
+.btn{background:#d96c00;color:#fff;border:none;padding:14px 28px;border-radius:8px;font-size:1rem;cursor:pointer}
+section{padding:70px 8%;text-align:center}
+h2{margin-bottom:36px;font-size:2rem}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:24px}
+.card{background:#faf5ef;padding:30px;border-radius:12px}
+.card h3{margin-bottom:8px;color:#d96c00}
+footer{background:#222;color:#ccc;text-align:center;padding:30px}
+</style>
+</head>
+<body>
+<nav><div class="logo">Afrivago</div><div><a href="#destinations">Destinations</a><a href="#why">Why us</a><a href="#contact">Contact</a></div></nav>
+<header class="hero">
+<h1>Discover the best of Africa</h1>
+<p>Find and book hotels, lodges and stays across the continent.</p>
+<div class="search"><input type="text" placeholder="Where to? (e.g. Cape Town)"><button class="btn">Search</button></div>
+</header>
+<section id="destinations">
+<h2>Popular destinations</h2>
+<div class="cards">
+<div class="card"><h3>Cape Town</h3><p>Mountains, beaches and wine.</p></div>
+<div class="card"><h3>Marrakech</h3><p>Markets, riads and culture.</p></div>
+<div class="card"><h3>Zanzibar</h3><p>White sand and turquoise water.</p></div>
+<div class="card"><h3>Serengeti</h3><p>Unforgettable safaris.</p></div>
+</div>
+</section>
+<section id="why" style="background:#faf5ef">
+<h2>Why Afrivago</h2>
+<div class="cards">
+<div class="card" style="background:#fff"><h3>Best prices</h3><p>Compare stays in one place.</p></div>
+<div class="card" style="background:#fff"><h3>Local experts</h3><p>Handpicked by people who know Africa.</p></div>
+<div class="card" style="background:#fff"><h3>Easy booking</h3><p>Simple, secure and fast.</p></div>
+</div>
+</section>
+<section id="contact">
+<h2>Ready for your next trip?</h2>
+<button class="btn">Start exploring</button>
+</section>
+<footer>&copy; 2026 Afrivago. All rights reserved.</footer>
+</body>
+</html>
