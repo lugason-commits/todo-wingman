@@ -4,54 +4,91 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Afrivago | Discover Africa</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
+:root{--accent:#ff7a1a;--dark:#0f1115;--muted:#6b7280}
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:system-ui,sans-serif;color:#222;line-height:1.6}
-nav{display:flex;justify-content:space-between;align-items:center;padding:20px 8%;background:#fff;position:sticky;top:0;box-shadow:0 1px 6px rgba(0,0,0,.08)}
-nav .logo{font-weight:800;font-size:1.5rem;color:#d96c00}
-nav a{margin-left:24px;text-decoration:none;color:#222}
-.hero{background:linear-gradient(rgba(0,0,0,.5),rgba(0,0,0,.5)),url('https://images.unsplash.com/photo-1516426122078-c23e76319801?w=1600') center/cover;color:#fff;text-align:center;padding:140px 8%}
-.hero h1{font-size:3rem;margin-bottom:12px}
-.hero p{font-size:1.2rem;margin-bottom:28px}
-.search{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
-.search input{padding:14px;border:none;border-radius:8px;min-width:240px}
-.btn{background:#d96c00;color:#fff;border:none;padding:14px 28px;border-radius:8px;font-size:1rem;cursor:pointer}
-section{padding:70px 8%;text-align:center}
-h2{margin-bottom:36px;font-size:2rem}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:24px}
-.card{background:#faf5ef;padding:30px;border-radius:12px}
-.card h3{margin-bottom:8px;color:#d96c00}
-footer{background:#222;color:#ccc;text-align:center;padding:30px}
+html{scroll-behavior:smooth}
+body{font-family:Inter,system-ui,sans-serif;color:var(--dark);line-height:1.6;background:#fff}
+nav{position:fixed;top:0;left:0;right:0;z-index:10;display:flex;justify-content:space-between;align-items:center;padding:18px 7%;backdrop-filter:blur(14px);background:rgba(15,17,21,.35)}
+.logo{font-weight:800;font-size:1.5rem;color:#fff;letter-spacing:-.5px}
+.logo span{color:var(--accent)}
+nav a{color:#fff;text-decoration:none;margin-left:28px;font-weight:500;font-size:.95rem;opacity:.9}
+nav a:hover{opacity:1;color:var(--accent)}
+.hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;color:#fff;padding:120px 7% 80px;background:linear-gradient(180deg,rgba(0,0,0,.45),rgba(0,0,0,.65)),url('https://images.pexels.com/photos/35283497/pexels-photo-35283497.jpeg?auto=compress&cs=tinysrgb&w=1920') center/cover}
+.hero h1{font-size:clamp(2.4rem,6vw,4.5rem);font-weight:800;letter-spacing:-2px;line-height:1.05;max-width:900px}
+.hero h1 em{font-style:normal;color:var(--accent)}
+.hero p{font-size:1.2rem;margin:20px 0 36px;max-width:560px;opacity:.9}
+.search{display:flex;gap:8px;background:#fff;padding:8px;border-radius:999px;box-shadow:0 20px 60px rgba(0,0,0,.35);width:100%;max-width:620px}
+.search input{flex:1;border:none;outline:none;padding:0 20px;font-size:1rem;font-family:inherit;background:transparent;min-width:0}
+.btn{background:var(--accent);color:#fff;border:none;padding:14px 30px;border-radius:999px;font-size:1rem;font-weight:700;cursor:pointer;font-family:inherit;transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(255,122,26,.5)}
+.stats{display:flex;gap:48px;margin-top:56px;flex-wrap:wrap;justify-content:center}
+.stats div b{display:block;font-size:2rem;font-weight:800}
+.stats div span{font-size:.9rem;opacity:.8}
+section{padding:100px 7%}
+.tag{color:var(--accent);font-weight:700;text-transform:uppercase;letter-spacing:2px;font-size:.8rem}
+h2{font-size:clamp(1.8rem,4vw,2.8rem);font-weight:800;letter-spacing:-1px;margin:8px 0 14px}
+.sub{color:var(--muted);max-width:560px;margin-bottom:48px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:24px}
+.dest{position:relative;height:380px;border-radius:24px;overflow:hidden;color:#fff;display:flex;align-items:flex-end;padding:24px;background-size:cover;background-position:center;transition:transform .35s;cursor:pointer}
+.dest::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,rgba(0,0,0,.75))}
+.dest:hover{transform:translateY(-8px) scale(1.02)}
+.dest div{position:relative}
+.dest h3{font-size:1.4rem}
+.dest p{font-size:.9rem;opacity:.85}
+.features{background:#f7f5f2}
+.feat{background:#fff;padding:36px 28px;border-radius:24px;box-shadow:0 4px 24px rgba(0,0,0,.05)}
+.feat .ic{width:52px;height:52px;border-radius:16px;background:rgba(255,122,26,.12);display:flex;align-items:center;justify-content:center;font-size:1.5rem;margin-bottom:18px}
+.feat h3{margin-bottom:8px}
+.feat p{color:var(--muted);font-size:.95rem}
+.cta{margin:0 7% 100px;border-radius:32px;padding:90px 6%;text-align:center;color:#fff;background:linear-gradient(rgba(0,0,0,.55),rgba(0,0,0,.65)),url('https://images.pexels.com/photos/29901886/pexels-photo-29901886.jpeg?auto=compress&cs=tinysrgb&w=1600') center/cover}
+.cta h2{margin-bottom:12px}
+.cta p{margin-bottom:28px;opacity:.9}
+footer{background:var(--dark);color:#9ca3af;text-align:center;padding:36px;font-size:.9rem}
+@media(max-width:640px){nav a{margin-left:14px}.stats{gap:28px}}
 </style>
 </head>
 <body>
-<nav><div class="logo">Afrivago</div><div><a href="#destinations">Destinations</a><a href="#why">Why us</a><a href="#contact">Contact</a></div></nav>
+<nav><div class="logo">Afri<span>vago</span></div><div><a href="#destinations">Destinations</a><a href="#why">Why us</a><a href="#start">Book</a></div></nav>
+
 <header class="hero">
-<h1>Discover the best of Africa</h1>
-<p>Find and book hotels, lodges and stays across the continent.</p>
-<div class="search"><input type="text" placeholder="Where to? (e.g. Cape Town)"><button class="btn">Search</button></div>
+<h1>Discover the <em>magic</em> of Africa</h1>
+<p>Find and book handpicked hotels, lodges and stays across the continent.</p>
+<div class="search"><input type="text" placeholder="Where to? Try Cape Town, Zanzibar..."><button class="btn">Search</button></div>
+<div class="stats"><div><b>12k+</b><span>Stays</span></div><div><b>54</b><span>Countries</span></div><div><b>4.9&#9733;</b><span>Guest rating</span></div></div>
 </header>
+
 <section id="destinations">
-<h2>Popular destinations</h2>
-<div class="cards">
-<div class="card"><h3>Cape Town</h3><p>Mountains, beaches and wine.</p></div>
-<div class="card"><h3>Marrakech</h3><p>Markets, riads and culture.</p></div>
-<div class="card"><h3>Zanzibar</h3><p>White sand and turquoise water.</p></div>
-<div class="card"><h3>Serengeti</h3><p>Unforgettable safaris.</p></div>
+<div class="tag">Destinations</div>
+<h2>Where will you go next?</h2>
+<p class="sub">From vibrant cities to endless savannas, explore our most loved places.</p>
+<div class="grid">
+<div class="dest" style="background-image:url('https://images.pexels.com/photos/36597753/pexels-photo-36597753.jpeg?auto=compress&cs=tinysrgb&w=800')"><div><h3>Cape Town</h3><p>Mountains, beaches and wine</p></div></div>
+<div class="dest" style="background-image:url('https://images.pexels.com/photos/36871944/pexels-photo-36871944.jpeg?auto=compress&cs=tinysrgb&w=800')"><div><h3>Marrakech</h3><p>Markets, riads and culture</p></div></div>
+<div class="dest" style="background-image:url('https://images.pexels.com/photos/17931812/pexels-photo-17931812.jpeg?auto=compress&cs=tinysrgb&w=800')"><div><h3>Zanzibar</h3><p>White sand and turquoise water</p></div></div>
+<div class="dest" style="background-image:url('https://images.pexels.com/photos/34845587/pexels-photo-34845587.jpeg?auto=compress&cs=tinysrgb&w=800')"><div><h3>Serengeti</h3><p>Unforgettable safaris</p></div></div>
 </div>
 </section>
-<section id="why" style="background:#faf5ef">
-<h2>Why Afrivago</h2>
-<div class="cards">
-<div class="card" style="background:#fff"><h3>Best prices</h3><p>Compare stays in one place.</p></div>
-<div class="card" style="background:#fff"><h3>Local experts</h3><p>Handpicked by people who know Africa.</p></div>
-<div class="card" style="background:#fff"><h3>Easy booking</h3><p>Simple, secure and fast.</p></div>
+
+<section id="why" class="features">
+<div class="tag">Why Afrivago</div>
+<h2>Travel made simple</h2>
+<p class="sub">Everything you need to plan and book your African adventure.</p>
+<div class="grid">
+<div class="feat"><div class="ic">&#128176;</div><h3>Best prices</h3><p>Compare stays in one place and never overpay.</p></div>
+<div class="feat"><div class="ic">&#127757;</div><h3>Local experts</h3><p>Handpicked by people who know Africa best.</p></div>
+<div class="feat"><div class="ic">&#9889;</div><h3>Easy booking</h3><p>Simple, secure and fast in just a few clicks.</p></div>
 </div>
 </section>
-<section id="contact">
-<h2>Ready for your next trip?</h2>
+
+<div class="cta" id="start">
+<h2>Ready for your next adventure?</h2>
+<p>Join thousands of travellers exploring Africa with Afrivago.</p>
 <button class="btn">Start exploring</button>
-</section>
-<footer>&copy; 2026 Afrivago. All rights reserved.</footer>
+</div>
+
+<footer>&copy; 2026 Afrivago. All rights reserved. Photos by Pexels.</footer>
 </body>
 </html>
