@@ -59,6 +59,7 @@ footer{background:var(--dark);color:#9ca3af;text-align:center;padding:36px;font-
 .box .btn{width:100%;margin-top:24px}
 .ok{text-align:center;padding:30px 0;display:none}
 .ok .big{font-size:3rem}
+.err{color:#dc2626;font-size:.9rem;margin-top:12px;display:none}
 @media(max-width:640px){nav a{margin-left:14px}.stats{gap:28px}.row{grid-template-columns:1fr}}
 </style>
 </head>
@@ -118,29 +119,43 @@ footer{background:var(--dark);color:#9ca3af;text-align:center;padding:36px;font-
 <input type="text" id="name" required>
 <label for="email">Email</label>
 <input type="email" id="email" required>
-<button class="btn" type="submit">Send inquiry</button>
+<button class="btn" type="submit" id="send">Send inquiry</button>
+<div class="err" id="err">Something went wrong. Please try again.</div>
 </form>
 <div class="ok" id="ok"><div class="big">&#10003;</div><h3>Thank you!</h3><p class="sub" style="margin:8px auto 0">Your inquiry was received. We'll be in touch soon.</p></div>
 </div>
 </div>
 
 <script>
-const m=document.getElementById('modal'),f=document.getElementById('form'),ok=document.getElementById('ok');
+// Inquiries are emailed via FormSubmit and (optionally) saved to Google Sheets via an Apps Script web app URL.
+const EMAIL_ENDPOINT='https://formsubmit.co/ajax/lugason@gmail.com';
+const SHEET_URL=''; // paste your Google Apps Script web app URL here
+const m=document.getElementById('modal'),f=document.getElementById('form'),ok=document.getElementById('ok'),err=document.getElementById('err'),send=document.getElementById('send');
 document.querySelectorAll('[data-open]').forEach(e=>e.addEventListener('click',ev=>{
  ev.preventDefault();
  const d=e.dataset.dest||document.getElementById('q').value;
  if(d){const s=document.getElementById('dest');[...s.options].forEach(o=>{if(o.text.toLowerCase()===d.toLowerCase())s.value=o.text})}
- f.style.display='block';ok.style.display='none';m.classList.add('open');
+ f.style.display='block';ok.style.display='none';err.style.display='none';m.classList.add('open');
 }));
 document.getElementById('close').onclick=()=>m.classList.remove('open');
 m.addEventListener('click',e=>{if(e.target===m)m.classList.remove('open')});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')m.classList.remove('open')});
 const t=new Date().toISOString().split('T')[0];
 document.getElementById('in').min=t;document.getElementById('out').min=t;
-f.addEventListener('submit',e=>{
+f.addEventListener('submit',async e=>{
  e.preventDefault();
- if(document.getElementById('out').value<document.getElementById('in').value){alert('Check-out must be after check-in.');return}
- f.style.display='none';ok.style.display='block';f.reset();
+ err.style.display='none';
+ const v=id=>document.getElementById(id).value;
+ if(v('out')<v('in')){alert('Check-out must be after check-in.');return}
+ const data={destination:v('dest'),check_in:v('in'),check_out:v('out'),guests:v('guests'),name:v('name'),email:v('email'),_subject:'New Afrivago trip inquiry: '+v('dest'),_template:'table',_captcha:'false'};
+ send.disabled=true;send.textContent='Sending...';
+ try{
+  const r=await fetch(EMAIL_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(data)});
+  if(!r.ok)throw new Error('email failed');
+  if(SHEET_URL){try{await fetch(SHEET_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:JSON.stringify(data)})}catch(x){}}
+  f.style.display='none';ok.style.display='block';f.reset();
+ }catch(x){err.style.display='block'}
+ send.disabled=false;send.textContent='Send inquiry';
 });
 </script>
 </body>
