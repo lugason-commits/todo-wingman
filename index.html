@@ -47,16 +47,28 @@ h2{font-size:clamp(1.8rem,4vw,2.8rem);font-weight:800;letter-spacing:-1px;margin
 .cta h2{margin-bottom:12px}
 .cta p{margin-bottom:28px;opacity:.9}
 footer{background:var(--dark);color:#9ca3af;text-align:center;padding:36px;font-size:.9rem}
-@media(max-width:640px){nav a{margin-left:14px}.stats{gap:28px}}
+.modal{position:fixed;inset:0;z-index:100;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,.6);backdrop-filter:blur(6px);padding:20px}
+.modal.open{display:flex}
+.box{background:#fff;border-radius:28px;padding:36px;width:100%;max-width:480px;position:relative;max-height:92vh;overflow:auto}
+.box h3{font-size:1.6rem;font-weight:800;letter-spacing:-.5px;margin-bottom:4px}
+.box .x{position:absolute;top:16px;right:20px;background:none;border:none;font-size:1.8rem;cursor:pointer;color:var(--muted)}
+.box label{display:block;font-size:.85rem;font-weight:600;margin:16px 0 6px}
+.box input,.box select,.box textarea{width:100%;padding:13px 14px;border:1.5px solid #e5e7eb;border-radius:12px;font-family:inherit;font-size:1rem;outline:none}
+.box input:focus,.box select:focus,.box textarea:focus{border-color:var(--accent)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.box .btn{width:100%;margin-top:24px}
+.ok{text-align:center;padding:30px 0;display:none}
+.ok .big{font-size:3rem}
+@media(max-width:640px){nav a{margin-left:14px}.stats{gap:28px}.row{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
-<nav><div class="logo">Afri<span>vago</span></div><div><a href="#destinations">Destinations</a><a href="#why">Why us</a><a href="#start">Book</a></div></nav>
+<nav><div class="logo">Afri<span>vago</span></div><div><a href="#destinations">Destinations</a><a href="#why">Why us</a><a href="#" data-open>Plan Your Trip</a></div></nav>
 
 <header class="hero">
 <h1>Discover the <em>magic</em> of Africa</h1>
 <p>Find and book handpicked hotels, lodges and stays across the continent.</p>
-<div class="search"><input type="text" placeholder="Where to? Try Cape Town, Zanzibar..."><button class="btn">Search</button></div>
+<div class="search"><input id="q" type="text" placeholder="Where to? Try Cape Town, Zanzibar..."><button class="btn" data-open>Plan Your Trip</button></div>
 <div class="stats"><div><b>12k+</b><span>Stays</span></div><div><b>54</b><span>Countries</span></div><div><b>4.9&#9733;</b><span>Guest rating</span></div></div>
 </header>
 
@@ -65,10 +77,10 @@ footer{background:var(--dark);color:#9ca3af;text-align:center;padding:36px;font-
 <h2>Where will you go next?</h2>
 <p class="sub">From vibrant cities to endless savannas, explore our most loved places.</p>
 <div class="grid">
-<div class="dest" style="background-image:url('https://images.pexels.com/photos/36597753/pexels-photo-36597753.jpeg?auto=compress&cs=tinysrgb&w=800')"><div><h3>Cape Town</h3><p>Mountains, beaches and wine</p></div></div>
-<div class="dest" style="background-image:url('https://images.pexels.com/photos/36871944/pexels-photo-36871944.jpeg?auto=compress&cs=tinysrgb&w=800')"><div><h3>Marrakech</h3><p>Markets, riads and culture</p></div></div>
-<div class="dest" style="background-image:url('https://images.pexels.com/photos/17931812/pexels-photo-17931812.jpeg?auto=compress&cs=tinysrgb&w=800')"><div><h3>Zanzibar</h3><p>White sand and turquoise water</p></div></div>
-<div class="dest" style="background-image:url('https://images.pexels.com/photos/34845587/pexels-photo-34845587.jpeg?auto=compress&cs=tinysrgb&w=800')"><div><h3>Serengeti</h3><p>Unforgettable safaris</p></div></div>
+<div class="dest" data-open data-dest="Cape Town" style="background-image:url('https://images.pexels.com/photos/36597753/pexels-photo-36597753.jpeg?auto=compress&cs=tinysrgb&w=800')"><div><h3>Cape Town</h3><p>Mountains, beaches and wine</p></div></div>
+<div class="dest" data-open data-dest="Marrakech" style="background-image:url('https://images.pexels.com/photos/36871944/pexels-photo-36871944.jpeg?auto=compress&cs=tinysrgb&w=800')"><div><h3>Marrakech</h3><p>Markets, riads and culture</p></div></div>
+<div class="dest" data-open data-dest="Zanzibar" style="background-image:url('https://images.pexels.com/photos/17931812/pexels-photo-17931812.jpeg?auto=compress&cs=tinysrgb&w=800')"><div><h3>Zanzibar</h3><p>White sand and turquoise water</p></div></div>
+<div class="dest" data-open data-dest="Serengeti" style="background-image:url('https://images.pexels.com/photos/34845587/pexels-photo-34845587.jpeg?auto=compress&cs=tinysrgb&w=800')"><div><h3>Serengeti</h3><p>Unforgettable safaris</p></div></div>
 </div>
 </section>
 
@@ -86,9 +98,50 @@ footer{background:var(--dark);color:#9ca3af;text-align:center;padding:36px;font-
 <div class="cta" id="start">
 <h2>Ready for your next adventure?</h2>
 <p>Join thousands of travellers exploring Africa with Afrivago.</p>
-<button class="btn">Start exploring</button>
+<button class="btn" data-open>Plan Your Trip</button>
 </div>
 
 <footer>&copy; 2026 Afrivago. All rights reserved. Photos by Pexels.</footer>
+
+<div class="modal" id="modal">
+<div class="box">
+<button class="x" id="close" aria-label="Close">&times;</button>
+<form id="form">
+<h3>Plan your trip</h3>
+<p class="sub" style="margin:0">Tell us where and when. We'll get back to you.</p>
+<label for="dest">Destination</label>
+<select id="dest" required><option value="">Choose a destination</option><option>Cape Town</option><option>Marrakech</option><option>Zanzibar</option><option>Serengeti</option><option>Other</option></select>
+<div class="row"><div><label for="in">Check-in</label><input type="date" id="in" required></div><div><label for="out">Check-out</label><input type="date" id="out" required></div></div>
+<label for="guests">Guests</label>
+<input type="number" id="guests" min="1" max="20" value="2" required>
+<label for="name">Your name</label>
+<input type="text" id="name" required>
+<label for="email">Email</label>
+<input type="email" id="email" required>
+<button class="btn" type="submit">Send inquiry</button>
+</form>
+<div class="ok" id="ok"><div class="big">&#10003;</div><h3>Thank you!</h3><p class="sub" style="margin:8px auto 0">Your inquiry was received. We'll be in touch soon.</p></div>
+</div>
+</div>
+
+<script>
+const m=document.getElementById('modal'),f=document.getElementById('form'),ok=document.getElementById('ok');
+document.querySelectorAll('[data-open]').forEach(e=>e.addEventListener('click',ev=>{
+ ev.preventDefault();
+ const d=e.dataset.dest||document.getElementById('q').value;
+ if(d){const s=document.getElementById('dest');[...s.options].forEach(o=>{if(o.text.toLowerCase()===d.toLowerCase())s.value=o.text})}
+ f.style.display='block';ok.style.display='none';m.classList.add('open');
+}));
+document.getElementById('close').onclick=()=>m.classList.remove('open');
+m.addEventListener('click',e=>{if(e.target===m)m.classList.remove('open')});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')m.classList.remove('open')});
+const t=new Date().toISOString().split('T')[0];
+document.getElementById('in').min=t;document.getElementById('out').min=t;
+f.addEventListener('submit',e=>{
+ e.preventDefault();
+ if(document.getElementById('out').value<document.getElementById('in').value){alert('Check-out must be after check-in.');return}
+ f.style.display='none';ok.style.display='block';f.reset();
+});
+</script>
 </body>
 </html>
