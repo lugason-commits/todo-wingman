@@ -57,6 +57,7 @@ footer{background:var(--dark);color:#9ca3af;text-align:center;padding:36px;font-
 .box input:focus,.box select:focus,.box textarea:focus{border-color:var(--accent)}
 .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .box .btn{width:100%;margin-top:24px}
+.hp{position:absolute;left:-9999px;opacity:0;height:0;width:0}
 @media(max-width:640px){nav a{margin-left:14px}.stats{gap:28px}.row{grid-template-columns:1fr}}
 </style>
 </head>
@@ -104,13 +105,14 @@ footer{background:var(--dark);color:#9ca3af;text-align:center;padding:36px;font-
 <div class="modal" id="modal">
 <div class="box">
 <button class="x" id="close" aria-label="Close">&times;</button>
-<form id="form" method="POST" action="https://formsubmit.co/lugason@gmail.com">
+<form id="form" method="POST" action="https://api.web3forms.com/submit">
 <h3>Plan your trip</h3>
 <p class="sub" style="margin:0">Tell us where and when. We'll get back to you.</p>
-<input type="hidden" name="_next" value="https://african-escape.emergent.host">
-<input type="hidden" name="_subject" value="New Afrivago trip inquiry">
-<input type="hidden" name="_template" value="table">
-<input type="hidden" name="_captcha" value="false">
+<input type="hidden" name="access_key" value="05dbdc8d-f639-4f91-a638-7cbfd989a6aa">
+<input type="hidden" name="subject" value="New Afrivago trip inquiry">
+<input type="hidden" name="from_name" value="Afrivago Website">
+<input type="hidden" name="redirect" value="https://african-escape.emergent.host">
+<input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off">
 <label for="dest">Destination</label>
 <select id="dest" name="destination" required><option value="">Choose a destination</option><option>Cape Town</option><option>Marrakech</option><option>Zanzibar</option><option>Serengeti</option><option>Other</option></select>
 <div class="row"><div><label for="in">Check-in</label><input type="date" id="in" name="check_in" required></div><div><label for="out">Check-out</label><input type="date" id="out" name="check_out" required></div></div>
