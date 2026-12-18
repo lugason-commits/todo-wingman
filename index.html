@@ -61,6 +61,10 @@ footer{background:var(--dark);color:#9ca3af;text-align:center;padding:36px;font-
 .ok{text-align:center;padding:30px 0;display:none}
 .ok .big{font-size:3rem}
 .err{color:#dc2626;font-size:.9rem;margin-top:12px;display:none}
+.wa{position:fixed;right:22px;bottom:22px;z-index:50;display:flex;align-items:center;gap:10px;background:#25D366;color:#fff;text-decoration:none;font-weight:700;padding:14px 20px;border-radius:999px;box-shadow:0 8px 24px rgba(0,0,0,.3);transition:transform .2s}
+.wa:hover{transform:translateY(-3px)}
+.wa svg{width:26px;height:26px;fill:#fff}
+@media(max-width:640px){.wa span{display:none}.wa{padding:14px}}
 @media(max-width:640px){nav a{margin-left:14px}.stats{gap:28px}.row{grid-template-columns:1fr}}
 </style>
 </head>
@@ -104,8 +108,9 @@ footer{background:var(--dark);color:#9ca3af;text-align:center;padding:36px;font-
 <p style="margin-top:20px"><a href="https://docs.google.com/document/d/1zEDR47NK02NB1UOR5GzBN0KTLgpISlAhWWLmK7Tk2No/view" target="_blank" rel="noopener" style="color:#fff;text-decoration:underline">Read our vacation guide</a></p>
 </div>
 
-<footer><a href="https://docs.google.com/document/d/1zEDR47NK02NB1UOR5GzBN0KTLgpISlAhWWLmK7Tk2No/view" target="_blank" rel="noopener" style="color:#ff7a1a;text-decoration:none">Read our vacation guide</a><br>&copy; 2026 Afrivago. All rights reserved. Photos by Pexels.</footer>
+<footer><a href="https://docs.google.com/document/d/1zEDR47NK02NB1UOR5GzBN0KTLgpISlAhWWLmK7Tk2No/view" target="_blank" rel="noopener" style="color:#ff7a1a;text-decoration:none">Read our vacation guide</a><br><a href="https://wa.me/4915781924791?text=Hi%20Afrivago%2C%20I%27d%20like%20to%20plan%20a%20trip." target="_blank" rel="noopener" style="color:#25D366;text-decoration:none">Contact us on WhatsApp: +49 157 81924791</a><br>&copy; 2026 Afrivago. All rights reserved. Photos by Pexels.</footer>
 
+<a class="wa" href="https://wa.me/4915781924791?text=Hi%20Afrivago%2C%20I%27d%20like%20to%20plan%20a%20trip." target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><svg viewBox="0 0 32 32"><path d="M16 3C9 3 3.4 8.6 3.4 15.5c0 2.3.6 4.4 1.7 6.3L3 29l7.4-1.9c1.8 1 3.800 1.500 5.600 1.500 7 0 12.600-5.600 12.600-12.500S23 3 16 3zm0 22.800c-1.800 0-3.500-.5-5-1.400l-.4-.2-4.400 1.100 1.200-4.300-.3-.4c-1-1.600-1.500-3.400-1.500-5.200C5.600 9.800 10.300 5.200 16 5.200s10.400 4.600 10.400 10.300S21.700 25.800 16 25.800zm5.700-7.700c-.3-.2-1.900-.9-2.200-1-.3-.1-.5-.2-.7.200-.2.300-.8 1-1 1.200-.2.200-.4.200-.7.100-.3-.2-1.300-.5-2.500-1.500-.9-.8-1.500-1.800-1.700-2.100-.2-.3 0-.5.100-.6l.5-.6c.1-.2.2-.3.300-.5.100-.2.100-.4 0-.5-.1-.2-.7-1.700-1-2.300-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.5.100-.8.400-.3.300-1.100 1.100-1.100 2.600s1.100 3 1.300 3.200c.2.200 2.200 3.400 5.300 4.700.7.300 1.300.5 1.700.6.700.2 1.400.2 1.900.1.600-.1 1.900-.8 2.100-1.500.3-.7.300-1.400.2-1.500-.1-.2-.3-.2-.6-.4z"/></svg><span>Chat with us</span></a>
 <div class="modal" id="modal">
 <div class="box">
 <button class="x" id="close" aria-label="Close">&times;</button>
